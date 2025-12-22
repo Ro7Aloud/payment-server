@@ -74,8 +74,8 @@ app.post('/api/payment/:provider/initiate', async (req, res) => {
     console.log(`   Card ID: ${cardId || 'N/A'}`);
     console.log(`   Amount: ${amount} LYD`);
     
-    // Simulate network delay (1-2 seconds)
-    await delay(1000 + Math.random() * 1000);
+    // Simulate minimal network delay (100-300ms for fast UX)
+    await delay(100 + Math.random() * 200);
     
     // Simulate random failures
     if (shouldFail()) {
@@ -307,8 +307,8 @@ app.post('/api/payment/:provider/confirm', async (req, res) => {
     console.log(`   Transaction ID: ${transactionId}`);
     console.log(`   OTP: ${otp}`);
     
-    // Simulate network delay
-    await delay(1000 + Math.random() * 1000);
+    // Simulate minimal network delay (100-300ms for fast UX)
+    await delay(100 + Math.random() * 200);
     
     // Simulate random failures
     if (shouldFail()) {
@@ -489,8 +489,8 @@ app.post('/api/payment/settle', async (req, res) => {
     console.log(`   Amount: ${amount} LYD`);
     console.log(`   Provider: ${provider}`);
     
-    // Simulate network delay (1-2 seconds)
-    await delay(1000 + Math.random() * 1000);
+    // Simulate minimal network delay (100-300ms for fast UX)
+    await delay(100 + Math.random() * 200);
     
     // Simulate random failures (5% failure rate)
     if (shouldFail()) {
